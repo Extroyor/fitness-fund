@@ -103,7 +103,7 @@ model CheckIn {
   fitnessNote      String?
   notes            String?
   flexUsed         Boolean     @default(false)
-  proofStatus      ProofStatus @default(PENDING)
+  proofStatus      ProofStatus?
   createdAt        DateTime    @default(now())
 
   @@unique([userId, date])
