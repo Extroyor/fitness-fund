@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import { revalidatePath } from "next/cache";
 import * as z from "zod";
+import { getToday, getMonthStart } from "@/lib/dates";
 
 const GoalSetSchema = z.object({
   goal1: z.string().trim().min(1, "Goal 1 is required"),
@@ -34,15 +35,8 @@ export async function saveGoals(
 
   const goalFine = 0.5;
 
-  const now = new Date();
-
-  const monthStart = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1),
-  );
-
-  const today = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
-  );
+  const today = getToday();
+  const monthStart = getMonthStart(today);
 
   const season = await prisma.season.findFirst({
     where: {
