@@ -40,7 +40,7 @@ export default function CheckInForm({
   });
   return (
     <>
-      {hasGoals && (
+      {!hasGoals && (
         <h1>
           Please set your goals for the month before logging your daily
           progress. <Link href="/goals">Set Goals</Link>
@@ -99,11 +99,10 @@ export default function CheckInForm({
           defaultValue={current?.goal1Note ?? ""}
           disabled={!hasGoals}
         />
-
-        <label htmlFor="goal2-note">Goal 2 Progress</label>
-
         {goalSet?.goal2 && (
           <>
+            <label htmlFor="goal2-note">Goal 2 Progress</label>
+
             <input
               type="checkbox"
               id="goal2-completed"

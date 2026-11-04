@@ -31,7 +31,8 @@ const CheckInSchema = z.object({
   goal2Note: z
     .string()
     .trim()
-    .max(500, "Goal 2 note must be less than 500 characters"),
+    .max(500, "Goal 2 note must be less than 500 characters")
+    .nullable(),
   flexUsed: z
     .literal("on")
     .nullable()
