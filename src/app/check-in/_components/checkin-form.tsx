@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { saveCheckIn } from "../actions";
 import { useState } from "react";
+import Link from "next/link";
 
 type CheckInFormProps = {
   goalSet: {
@@ -46,9 +47,12 @@ export default function CheckinForm({
   });
   return (
     <>
-      <h1 hidden={hasGoals}>
-        Please set your goals for the month before logging your daily progress.
-      </h1>
+
+    {hasGoals && (
+        <h1>
+          Please set your goals for the month before logging your daily progress. <Link href="/goals">Set Goals</Link>
+        </h1>
+      )}
 
       <form action={formAction} key={day}>
         <select
@@ -126,7 +130,7 @@ export default function CheckinForm({
           />
         </>
         )}
-        
+
         <input
           type="checkbox"
           id="flex-used"
