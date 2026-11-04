@@ -1,7 +1,23 @@
-import GoalsForm from "./checkin-form";
+import CheckinForm from "./checkin-form";
 import { getSession } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { getToday, getYesterday, getMonthStart } from "@/lib/dates";
+import type { CheckInData } from "./checkin-form";
+import type { CheckIn} from "@/generated/prisma/client";
+
+function toFormCheckIn(row: CheckIn| null): CheckInData | null {
+  if (!row) return null;
+  return {
+    fitnessCompleted: row.fitnessCompleted,
+    fitnessNote: row.fitnessNote ?? null,
+    goal1Completed: row.goal1Completed,
+    goal1Note: row.goal1Note ?? null,
+    goal2Completed: row.goal2Completed,
+    goal2Note: row.goal2Note ?? null,
+    flexUsed: row.flexUsed,
+    proofSupplied: row.proofStatus ?? null,
+  };
+}
 
 export default async function CheckInContent() {
   const session = await getSession();
@@ -44,31 +60,9 @@ export default async function CheckInContent() {
       }
     : null;
 
-  const todayCheckIn = todayCheckInSet
-    ? {
-        fitnessCompleted: todayCheckInSet.fitnessCompleted,
-        fitnessNote: todayCheckInSet.fitnessNote ?? null,
-        goal1Completed: todayCheckInSet.goal1Completed,
-        goal1Note: todayCheckInSet.goal1Note ?? null,
-        goal2Completed: todayCheckInSet.goal2Completed,
-        goal2Note: todayCheckInSet.goal2Note ?? null,
-        flexUsed: todayCheckInSet.flexUsed,
-        proofSupplied: todayCheckInSet?.proofStatus,
-      }
-    : null;
+  const todayCheckIn = toFormCheckIn(todayCheckInSet);
 
-  const yesterdayCheckIn = yesterdayCheckInSet
-    ? {
-        fitnessCompleted: yesterdayCheckInSet.fitnessCompleted,
-        fitnessNote: yesterdayCheckInSet.fitnessNote ?? null,
-        goal1Completed: yesterdayCheckInSet.goal1Completed,
-        goal1Note: yesterdayCheckInSet.goal1Note ?? null,
-        goal2Completed: yesterdayCheckInSet.goal2Completed,
-        goal2Note: yesterdayCheckInSet.goal2Note ?? null,
-        flexUsed: yesterdayCheckInSet.flexUsed,
-        proofSupplied: yesterdayCheckInSet?.proofStatus,
-      }
-    : null;
+  const yesterdayCheckIn = toFormCheckIn(yesterdayCheckInSet);
 
-  return <GoalsForm goalSet={goals} todayCheckIn={todayCheckIn} yesterdayCheckIn={yesterdayCheckIn} />;
+  return <CheckinForm goalSet={goals} todayCheckIn={todayCheckIn} yesterdayCheckIn={yesterdayCheckIn} />;
 }

@@ -5,36 +5,29 @@ import { saveCheckIn } from "../actions";
 import { useState } from "react";
 import Link from "next/link";
 
+export type CheckInData = {
+  fitnessCompleted: boolean;
+  fitnessNote: string | null;
+  goal1Completed: boolean;
+  goal1Note: string | null;
+  goal2Completed: boolean;
+  goal2Note: string | null;
+  flexUsed: boolean;
+  proofSupplied: string | null;
+} | null;
+
 type CheckInFormProps = {
   goalSet: {
     goal1: string;
     goal2: string | null;
   } | null;
 
-  todayCheckIn: {
-    fitnessCompleted: boolean;
-    fitnessNote: string | null;
-    goal1Completed: boolean;
-    goal1Note: string | null;
-    goal2Completed: boolean;
-    goal2Note: string | null;
-    flexUsed: boolean;
-    proofSupplied: string | null;
-  } | null;
+  todayCheckIn: CheckInData | null;
 
-  yesterdayCheckIn: {
-    fitnessCompleted: boolean;
-    fitnessNote: string | null;
-    goal1Completed: boolean;
-    goal1Note: string | null;
-    goal2Completed: boolean;
-    goal2Note: string | null;
-    flexUsed: boolean;
-    proofSupplied: string | null;
-  } | null;
+  yesterdayCheckIn: CheckInData | null;
 };
 
-export default function CheckinForm({
+export default function CheckInForm({
   goalSet,
   todayCheckIn,
   yesterdayCheckIn,

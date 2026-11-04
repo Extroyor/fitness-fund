@@ -14,6 +14,7 @@ export default function CheckinSkeleton() {
           type="checkbox"
           id="fitness-completed"
           name="fitness-completed"
+          disabled
         />
 
         <label htmlFor="fitness-completed">Completed?</label>
@@ -23,6 +24,7 @@ export default function CheckinSkeleton() {
           id="fitness-note"
           name="fitness-note"
           placeholder="e.g General workout or cardio"
+          disabled
         />
 
         <label htmlFor="goal1-note">Goal 1 Progress</label>
@@ -31,6 +33,7 @@ export default function CheckinSkeleton() {
           type="checkbox"
           id="goal1-completed"
           name="goal1-completed"
+          disabled
         />
         <label htmlFor="goal1-completed">Completed?</label>
 
@@ -38,6 +41,7 @@ export default function CheckinSkeleton() {
           type="text"
           id="goal1-note"
           name="goal1-note"
+          disabled
         />
 
         <label htmlFor="goal2-note">
@@ -48,6 +52,7 @@ export default function CheckinSkeleton() {
           type="checkbox" 
           id="goal2-completed"
           name="goal2-completed"
+          disabled
         />
         <label htmlFor="goal2-completed">
           Completed?
@@ -57,12 +62,14 @@ export default function CheckinSkeleton() {
           type="text"
           id="goal2-note"
           name="goal2-note"
+          disabled
         />
 
         <input
           type="checkbox"
           id="flex-used"
           name="flex-used"
+          disabled
         />
         <label htmlFor="flex-used">
           Used Flex Day?
@@ -72,13 +79,14 @@ export default function CheckinSkeleton() {
           type="checkbox"
           id="proof-supplied"
           name="proof-supplied"
+          disabled
         />
 
         <label htmlFor="proof-supplied">
           Proof Supplied?
         </label>
 
-        <button type="submit">
+        <button type="submit" disabled>
           Save Daily Log
         </button>
       </form>
