@@ -81,10 +81,7 @@ export async function saveCheckIn(
   const today = getToday();
   const yesterday = getYesterday();
 
-  const checkInDate =
-    checkInDay === "today" 
-      ? today
-      : yesterday;
+  const checkInDate = checkInDay === "today" ? today : yesterday;
 
   const monthStart = getMonthStart(checkInDate);
 
@@ -110,35 +107,33 @@ export async function saveCheckIn(
     return { error: "Please set your goals for the month first." };
   }
 
-    await prisma.checkIn.upsert({
-      where: { userId_date: { userId: session.user.id, date: checkInDate } },
-      create: {
-        userId: session.user.id,
-        seasonId: season.id,
-        date: checkInDate,
-        fitnessCompleted: fitnessCompleted,
-        fitnessNote: fitnessNote || null,
-        goal1Completed: goal1Completed,
-        goal1Note: goal1Note || null,
-        goal2Completed: existingGoalSet.goal2 ? goal2Completed : false,
-        goal2Note: existingGoalSet.goal2 ? goal2Note || null: null,
-        flexUsed: flexUsed,
-        proofStatus: proofSupplied ? "PENDING" : null,
-      },
-      update: {
-        fitnessCompleted: fitnessCompleted,
-        fitnessNote: fitnessNote || null,
-        goal1Completed: goal1Completed,
-        goal1Note: goal1Note || null,
-        
-        goal2Completed: goal2Completed,
-        goal2Note: goal2Note || null,
-        flexUsed: flexUsed,
-        proofStatus: proofSupplied ? "PENDING" : null,
-      },
-    });
-  
-  
+  await prisma.checkIn.upsert({
+    where: { userId_date: { userId: session.user.id, date: checkInDate } },
+    create: {
+      userId: session.user.id,
+      seasonId: season.id,
+      date: checkInDate,
+      fitnessCompleted: fitnessCompleted,
+      fitnessNote: fitnessNote || null,
+      goal1Completed: goal1Completed,
+      goal1Note: goal1Note || null,
+      goal2Completed: existingGoalSet.goal2 ? goal2Completed : false,
+      goal2Note: existingGoalSet.goal2 ? goal2Note || null : null,
+      flexUsed: flexUsed,
+      proofStatus: proofSupplied ? "PENDING" : null,
+    },
+    update: {
+      fitnessCompleted: fitnessCompleted,
+      fitnessNote: fitnessNote || null,
+      goal1Completed: goal1Completed,
+      goal1Note: goal1Note || null,
+
+      goal2Completed: goal2Completed,
+      goal2Note: goal2Note || null,
+      flexUsed: flexUsed,
+      proofStatus: proofSupplied ? "PENDING" : null,
+    },
+  });
 
   revalidatePath("/check-in");
   return { error: "", saved: true };

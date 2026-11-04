@@ -3,9 +3,9 @@ import { getSession } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { getToday, getYesterday, getMonthStart } from "@/lib/dates";
 import type { CheckInData } from "./checkin-form";
-import type { CheckIn} from "@/generated/prisma/client";
+import type { CheckIn } from "@/generated/prisma/client";
 
-function toFormCheckIn(row: CheckIn| null): CheckInData | null {
+function toFormCheckIn(row: CheckIn | null): CheckInData | null {
   if (!row) return null;
   return {
     fitnessCompleted: row.fitnessCompleted,
@@ -34,7 +34,7 @@ export default async function CheckInContent() {
       },
     }),
 
-     prisma.checkIn.findUnique({
+    prisma.checkIn.findUnique({
       where: {
         userId_date: {
           userId: session.user.id,
@@ -64,5 +64,11 @@ export default async function CheckInContent() {
 
   const yesterdayCheckIn = toFormCheckIn(yesterdayCheckInSet);
 
-  return <CheckinForm goalSet={goals} todayCheckIn={todayCheckIn} yesterdayCheckIn={yesterdayCheckIn} />;
+  return (
+    <CheckinForm
+      goalSet={goals}
+      todayCheckIn={todayCheckIn}
+      yesterdayCheckIn={yesterdayCheckIn}
+    />
+  );
 }
