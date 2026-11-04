@@ -157,6 +157,7 @@ export default function CheckinForm({
         )}
 
         {state.error && <p style={{ color: "red" }}>{state.error}</p>}
+        {state.saved && <p style={{ color: "green" }}>Saved ✓</p>}
       </form>
     </>
   );

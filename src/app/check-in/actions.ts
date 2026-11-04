@@ -42,7 +42,7 @@ const CheckInSchema = z.object({
     .transform((val) => val === "on"),
 });
 
-type CheckInState = { error: string };
+type CheckInState = { error: string; saved?: boolean };
 
 export async function saveCheckIn(
   prevState: CheckInState,
@@ -141,5 +141,5 @@ export async function saveCheckIn(
   
 
   revalidatePath("/check-in");
-  return { error: "" };
+  return { error: "", saved: true };
 }
