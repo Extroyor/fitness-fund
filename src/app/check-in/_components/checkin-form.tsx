@@ -43,6 +43,8 @@ export default function CheckinForm({ goalSet, todayCheckIn, yesterdayCheckIn}: 
   return (
     <>
 
+    <h1 hidden={hasGoals}>Please set your goals for the month before logging your daily progress.</h1>
+
 
       <form action={formAction} key={day}>
 
