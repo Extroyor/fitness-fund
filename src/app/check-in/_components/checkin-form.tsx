@@ -33,22 +33,31 @@ type CheckInFormProps = {
   } | null;
 };
 
-export default function CheckinForm({ goalSet, todayCheckIn, yesterdayCheckIn}: CheckInFormProps) {
+export default function CheckinForm({
+  goalSet,
+  todayCheckIn,
+  yesterdayCheckIn,
+}: CheckInFormProps) {
   const hasGoals = goalSet !== null;
-  const [day, setDay] = useState("today");  
+  const [day, setDay] = useState("today");
   const current = day === "today" ? todayCheckIn : yesterdayCheckIn;
   const [state, formAction, pending] = useActionState(saveCheckIn, {
     error: "",
   });
   return (
     <>
-
-    <h1 hidden={hasGoals}>Please set your goals for the month before logging your daily progress.</h1>
-
+      <h1 hidden={hasGoals}>
+        Please set your goals for the month before logging your daily progress.
+      </h1>
 
       <form action={formAction} key={day}>
-
-        <select name="checkin-day" id="checkin-day" value={day} onChange={(e) => setDay(e.target.value)} disabled={!hasGoals}>
+        <select
+          name="checkin-day"
+          id="checkin-day"
+          value={day}
+          onChange={(e) => setDay(e.target.value)}
+          disabled={!hasGoals}
+        >
           <option value="today">Today</option>
           <option value="yesterday">Yesterday</option>
         </select>
@@ -94,30 +103,30 @@ export default function CheckinForm({ goalSet, todayCheckIn, yesterdayCheckIn}: 
           disabled={!hasGoals}
         />
 
-        <label htmlFor="goal2-note">
-          Goal 2 Progress
-        </label>
+        <label htmlFor="goal2-note">Goal 2 Progress</label>
 
-        <input
-          type="checkbox" 
-          id="goal2-completed"
-          name="goal2-completed"
-          disabled={!hasGoals}
-          defaultChecked={current?.goal2Completed ?? false}
-        />
-        <label htmlFor="goal2-completed">
-          Completed?
-        </label>
+        {goalSet?.goal2 && (
+          <>
+          <input
+            type="checkbox"
+            id="goal2-completed"
+            name="goal2-completed"
+            disabled={!hasGoals}
+            defaultChecked={current?.goal2Completed ?? false}
+          />
+          <label htmlFor="goal2-completed">Completed?</label>
 
-        <input
-          type="text"
-          id="goal2-note"
-          name="goal2-note"
-          placeholder={goalSet?.goal2 ?? ""}
-          disabled={!hasGoals}
-          defaultValue={current?.goal2Note ?? ""}
-        />
-
+          <input
+            type="text"
+            id="goal2-note"
+            name="goal2-note"
+            placeholder={goalSet?.goal2 ?? ""}
+            disabled={!hasGoals}
+            defaultValue={current?.goal2Note ?? ""}
+          />
+        </>
+        )}
+        
         <input
           type="checkbox"
           id="flex-used"
@@ -125,9 +134,7 @@ export default function CheckinForm({ goalSet, todayCheckIn, yesterdayCheckIn}: 
           disabled={!hasGoals}
           defaultChecked={current?.flexUsed ?? false}
         />
-        <label htmlFor="flex-used">
-          Used Flex Day?
-        </label>
+        <label htmlFor="flex-used">Used Flex Day?</label>
 
         <input
           type="checkbox"
@@ -137,9 +144,7 @@ export default function CheckinForm({ goalSet, todayCheckIn, yesterdayCheckIn}: 
           defaultChecked={current?.proofSupplied != null}
         />
 
-        <label htmlFor="proof-supplied">
-          Proof Supplied?
-        </label>
+        <label htmlFor="proof-supplied">Proof Supplied?</label>
 
         {hasGoals && (
           <button type="submit" disabled={pending}>
