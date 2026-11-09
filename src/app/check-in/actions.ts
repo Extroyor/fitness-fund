@@ -5,6 +5,7 @@ import { getSession } from "@/lib/session";
 import { revalidatePath } from "next/cache";
 import * as z from "zod";
 import { getToday, getYesterday, getMonthStart } from "@/lib/dates";
+import { FLEX_DAYS_PER_SEASON } from "@/lib/rules";
 
 const CheckInSchema = z.object({
   checkInDay: z.enum(["today", "yesterday"]),
@@ -106,6 +107,20 @@ export async function saveCheckIn(
 
   if (!existingGoalSet) {
     return { error: "Please set your goals for the month first." };
+  }
+
+  if (flexUsed) {
+    const existing = await prisma.checkIn.findUnique({
+      where: { userId_date: {userId: session.user.id, date: checkInDate } },
+    });
+    if (!existing?.flexUsed) {
+      const used = await prisma.checkIn.count({
+        where: { userId: session.user.id, seasonId: season.id, flexUsed: true },
+      });
+      if (used >= FLEX_DAYS_PER_SEASON) {
+        return { error: "You have reached the maximum number of flex days." };
+      }
+    }
   }
 
   await prisma.checkIn.upsert({

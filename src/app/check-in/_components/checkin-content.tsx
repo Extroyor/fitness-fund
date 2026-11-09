@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getToday, getYesterday, getMonthStart } from "@/lib/dates";
 import type { CheckInData } from "./checkin-form";
 import type { CheckIn } from "@/generated/prisma/client";
+import { FLEX_DAYS_PER_SEASON } from "@/lib/rules";
 
 function toFormCheckIn(row: CheckIn | null): CheckInData | null {
   if (!row) return null;
@@ -26,7 +27,7 @@ export default async function CheckInContent() {
   const yesterday = getYesterday();
   const monthStart = getMonthStart(today);
 
-  const [goalSet, todayCheckInSet, yesterdayCheckInSet] = await Promise.all([
+  const [goalSet, todayCheckInSet, yesterdayCheckInSet, flexUsedCount] = await Promise.all([
     prisma.goalSet.findFirst({
       where: {
         userId: session.user.id,
@@ -51,6 +52,8 @@ export default async function CheckInContent() {
         },
       },
     }),
+
+    prisma.checkIn.count({ where : {userId: session.user.id, flexUsed: true, season: {startDate: {lte: today}, endDate: {gte: today}}},}),
   ]);
 
   const goals = goalSet
@@ -64,11 +67,7 @@ export default async function CheckInContent() {
 
   const yesterdayCheckIn = toFormCheckIn(yesterdayCheckInSet);
 
-  return (
-    <CheckinForm
-      goalSet={goals}
-      todayCheckIn={todayCheckIn}
-      yesterdayCheckIn={yesterdayCheckIn}
-    />
-  );
+  const flexRemaining = FLEX_DAYS_PER_SEASON - flexUsedCount;
+
+  return <CheckinForm goalSet={goals} todayCheckIn={todayCheckIn} yesterdayCheckIn={yesterdayCheckIn} flexRemaining={flexRemaining} />;
 }

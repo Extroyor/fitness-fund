@@ -25,12 +25,15 @@ type CheckInFormProps = {
   todayCheckIn: CheckInData | null;
 
   yesterdayCheckIn: CheckInData | null;
+
+  flexRemaining: number;
 };
 
 export default function CheckInForm({
   goalSet,
   todayCheckIn,
   yesterdayCheckIn,
+  flexRemaining,
 }: CheckInFormProps) {
   const hasGoals = goalSet !== null;
   const [day, setDay] = useState("today");
@@ -127,10 +130,10 @@ export default function CheckInForm({
           type="checkbox"
           id="flex-used"
           name="flex-used"
-          disabled={!hasGoals}
+          disabled={!hasGoals || (flexRemaining === 0 && !current?.flexUsed)}
           defaultChecked={current?.flexUsed ?? false}
         />
-        <label htmlFor="flex-used">Used Flex Day?</label>
+        <label htmlFor="flex-used">Used Flex Day? {`(${flexRemaining} remaining)`}</label>
 
         <input
           type="checkbox"
