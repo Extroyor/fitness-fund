@@ -3,13 +3,7 @@ import { useState, SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldSet,
-} from "@/components/ui/field";
+import { Field, FieldLabel, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
@@ -40,7 +34,6 @@ export default function SignIn() {
     <>
       <h1>Sign In</h1>
       <form onSubmit={handleSubmit}>
-
         <FieldSet className="w-full">
           <Field>
             <FieldLabel htmlFor="email">Email</FieldLabel>

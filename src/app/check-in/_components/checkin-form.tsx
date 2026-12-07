@@ -5,18 +5,11 @@ import { saveCheckIn } from "../actions";
 import { useState } from "react";
 import Link from "next/link";
 
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldSet,
-  FieldLegend,
-} from "@/components/ui/field";
+import { Field, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader } from "@/components/ui/card";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -118,9 +111,7 @@ export default function CheckInForm({
                 </Field>
 
                 <Field>
-                  <FieldLabel htmlFor="fitness-note">
-                    Fitness Note:
-                  </FieldLabel>
+                  <FieldLabel htmlFor="fitness-note">Fitness Note:</FieldLabel>
                   <Input
                     type="text"
                     id="fitness-note"
@@ -206,14 +197,12 @@ export default function CheckInForm({
               </FieldGroup>
             </FieldSet>
           </FieldGroup>
-
           {/* Submit Button */}
           {hasGoals && (
             <Button type="submit" disabled={pending}>
               {pending ? "Saving..." : "Save Daily Log"}
             </Button>
           )}{" "}
-
           {/* Error Message */}
           {state.error && (
             <Alert variant="destructive">
@@ -221,7 +210,6 @@ export default function CheckInForm({
               <AlertDescription>{state.error}</AlertDescription>
             </Alert>
           )}
-
           {/* Success Message */}
           {state.saved && (
             <Alert variant="default">
@@ -229,110 +217,6 @@ export default function CheckInForm({
               <AlertDescription>Check-in saved successfully!</AlertDescription>
             </Alert>
           )}
-          {/* <select
-          name="checkin-day"
-          id="checkin-day"
-          value={day}
-          onChange={(e) => setDay(e.target.value)}
-          disabled={!hasGoals}
-        >
-          <option value="today">Today</option>
-          <option value="yesterday">Yesterday</option>
-        </select>
-
-        <label htmlFor="fitness-note">Fitness Activity</label>
-
-        <input
-          type="checkbox"
-          id="fitness-completed"
-          name="fitness-completed"
-          defaultChecked={current?.fitnessCompleted ?? false}
-          disabled={!hasGoals}
-        />
-
-        <label htmlFor="fitness-completed">Completed?</label>
-
-        <input
-          type="text"
-          id="fitness-note"
-          name="fitness-note"
-          placeholder="e.g General workout or cardio"
-          defaultValue={current?.fitnessNote ?? ""}
-          disabled={!hasGoals}
-        />
-
-        <label htmlFor="goal1-note">Goal 1 Progress</label>
-
-        <input
-          type="checkbox"
-          id="goal1-completed"
-          name="goal1-completed"
-          defaultChecked={current?.goal1Completed ?? false}
-          disabled={!hasGoals}
-        />
-        <label htmlFor="goal1-completed">Completed?</label>
-
-        <input
-          type="text"
-          id="goal1-note"
-          name="goal1-note"
-          placeholder={goalSet?.goal1 ?? ""}
-          defaultValue={current?.goal1Note ?? ""}
-          disabled={!hasGoals}
-        />
-        {goalSet?.goal2 && (
-          <>
-            <label htmlFor="goal2-note">Goal 2 Progress</label>
-
-            <input
-              type="checkbox"
-              id="goal2-completed"
-              name="goal2-completed"
-              disabled={!hasGoals}
-              defaultChecked={current?.goal2Completed ?? false}
-            />
-            <label htmlFor="goal2-completed">Completed?</label>
-
-            <input
-              type="text"
-              id="goal2-note"
-              name="goal2-note"
-              placeholder={goalSet?.goal2 ?? ""}
-              disabled={!hasGoals}
-              defaultValue={current?.goal2Note ?? ""}
-            />
-          </>
-        )}
-
-        <input
-          type="checkbox"
-          id="flex-used"
-          name="flex-used"
-          disabled={!hasGoals || (flexRemaining === 0 && !current?.flexUsed)}
-          defaultChecked={current?.flexUsed ?? false}
-        />
-        <label htmlFor="flex-used">
-          Used Flex Day? {`(${flexRemaining} remaining)`}
-        </label>
-
-        <input
-          type="checkbox"
-          id="proof-supplied"
-          name="proof-supplied"
-          disabled={!hasGoals}
-          defaultChecked={current?.proofSupplied != null}
-        />
-
-        <label htmlFor="proof-supplied">Proof Supplied?</label>
-
-        {hasGoals && (
-          <button type="submit" disabled={pending}>
-            {pending ? "Saving..." : "Save Daily Log"}
-          </button>
-        )}
-
-        {state.error && <p style={{ color: "red" }}>{state.error}</p>}
-        {state.saved && <p style={{ color: "green" }}>Saved ✓</p>} */}
         </form>
       </Card>
     </>
