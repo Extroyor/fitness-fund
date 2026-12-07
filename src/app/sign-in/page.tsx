@@ -22,6 +22,7 @@ export default function SignIn() {
       return;
     }
 
+    router.refresh();
     router.push("/");
   }
 

@@ -8,8 +8,13 @@ export default function SignOutButton() {
 
   async function handleSignOut() {
     await authClient.signOut();
+    router.refresh();
     router.push("/sign-in");
   }
 
-  return <button onClick={handleSignOut}>Sign Out</button>;
+  return (
+    <button onClick={handleSignOut} className="hover:cursor-pointer">
+      Sign Out
+    </button>
+  );
 }
