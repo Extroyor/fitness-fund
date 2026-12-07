@@ -5,6 +5,30 @@ import { saveCheckIn } from "../actions";
 import { useState } from "react";
 import Link from "next/link";
 
+import {
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldSet,
+  FieldLegend,
+} from "@/components/ui/field";
+
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
 export type CheckInData = {
   fitnessCompleted: boolean;
   fitnessNote: string | null;
@@ -44,14 +68,168 @@ export default function CheckInForm({
   return (
     <>
       {!hasGoals && (
-        <h1>
-          Please set your goals for the month before logging your daily
-          progress. <Link href="/goals">Set Goals</Link>
-        </h1>
+        <Alert variant="destructive">
+          <AlertTitle>No Goals Set</AlertTitle>
+          <AlertDescription>
+            Please set your goals for the month before logging your daily
+            progress. <Link href="/goals">Set Goals</Link>
+          </AlertDescription>
+        </Alert>
       )}
 
-      <form action={formAction} key={day}>
-        <select
+      <Card>
+        <CardHeader>Daily Check In</CardHeader>
+        <form action={formAction} key={day}>
+          <FieldGroup>
+            <FieldSet>
+              <FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="checkin-day">Check-in Day</FieldLabel>
+                  <Select
+                    name="checkin-day"
+                    id="checkin-day"
+                    value={day}
+                    onValueChange={(value) =>
+                      setDay(value as "today" | "yesterday")
+                    }
+                    disabled={!hasGoals}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="today">Today</SelectItem>
+                      <SelectItem value="yesterday">Yesterday</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </Field>
+
+                {/* Fitness Activity */}
+                <Field orientation="horizontal">
+                  <Checkbox
+                    id="fitness-completed"
+                    name="fitness-completed"
+                    defaultChecked={current?.fitnessCompleted ?? false}
+                    disabled={!hasGoals}
+                  />
+                  <FieldLabel htmlFor="fitness-completed">
+                    Fitness Activity
+                  </FieldLabel>
+                </Field>
+
+                <Field>
+                  <FieldLabel htmlFor="fitness-note">
+                    Fitness Note:
+                  </FieldLabel>
+                  <Input
+                    type="text"
+                    id="fitness-note"
+                    name="fitness-note"
+                    placeholder="e.g General workout or cardio"
+                    defaultValue={current?.fitnessNote ?? ""}
+                    disabled={!hasGoals}
+                  />
+                </Field>
+
+                {/* Goal 1 */}
+                <Field orientation="horizontal">
+                  <Checkbox
+                    id="goal1-completed"
+                    name="goal1-completed"
+                    defaultChecked={current?.goal1Completed ?? false}
+                    disabled={!hasGoals}
+                  />
+                  <FieldLabel htmlFor="goal1-completed">
+                    Goal 1 Progress
+                  </FieldLabel>
+                </Field>
+
+                <Field>
+                  <FieldLabel htmlFor="goal1-note">Goal 1 Note:</FieldLabel>
+                  <Input
+                    type="text"
+                    id="goal1-note"
+                    name="goal1-note"
+                    placeholder="e.g I ate 3 meals today"
+                    defaultValue={current?.goal1Note ?? ""}
+                    disabled={!hasGoals}
+                  />
+                </Field>
+
+                {/* Goal 2 */}
+                <Field orientation="horizontal">
+                  <Checkbox
+                    id="goal2-completed"
+                    name="goal2-completed"
+                    defaultChecked={current?.goal2Completed ?? false}
+                    disabled={!hasGoals}
+                  />
+                  <FieldLabel htmlFor="goal2-completed">
+                    Goal 2 Progress
+                  </FieldLabel>
+                </Field>
+
+                <Field>
+                  <FieldLabel htmlFor="goal2-note">Goal 2 Note:</FieldLabel>
+                  <Input
+                    type="text"
+                    id="goal2-note"
+                    name="goal2-note"
+                    placeholder="e.g I ate 3 meals today"
+                    defaultValue={current?.goal2Note ?? ""}
+                    disabled={!hasGoals}
+                  />
+                </Field>
+
+                {/* Flex Used */}
+                <Field orientation="horizontal">
+                  <Checkbox
+                    id="flex-used"
+                    name="flex-used"
+                    defaultChecked={current?.flexUsed ?? false}
+                    disabled={
+                      !hasGoals && flexRemaining === 0 && !current?.flexUsed
+                    }
+                  />
+                  <FieldLabel htmlFor="flex-used">
+                    Used Flex Day? ({flexRemaining} remaining)
+                  </FieldLabel>
+                </Field>
+
+                {/* Proof Supplied */}
+                <Field orientation="horizontal">
+                  <Checkbox id="proof-supplied" name="proof-supplied" />
+                  <FieldLabel htmlFor="proof-supplied">
+                    Proof Supplied?
+                  </FieldLabel>
+                </Field>
+              </FieldGroup>
+            </FieldSet>
+          </FieldGroup>
+
+          {/* Submit Button */}
+          {hasGoals && (
+            <Button type="submit" disabled={pending}>
+              {pending ? "Saving..." : "Save Daily Log"}
+            </Button>
+          )}{" "}
+
+          {/* Error Message */}
+          {state.error && (
+            <Alert variant="destructive">
+              <AlertTitle>Error</AlertTitle>
+              <AlertDescription>{state.error}</AlertDescription>
+            </Alert>
+          )}
+
+          {/* Success Message */}
+          {state.saved && (
+            <Alert variant="default">
+              <AlertTitle>Success</AlertTitle>
+              <AlertDescription>Check-in saved successfully!</AlertDescription>
+            </Alert>
+          )}
+          {/* <select
           name="checkin-day"
           id="checkin-day"
           value={day}
@@ -154,8 +332,9 @@ export default function CheckInForm({
         )}
 
         {state.error && <p style={{ color: "red" }}>{state.error}</p>}
-        {state.saved && <p style={{ color: "green" }}>Saved ✓</p>}
-      </form>
+        {state.saved && <p style={{ color: "green" }}>Saved ✓</p>} */}
+        </form>
+      </Card>
     </>
   );
 }

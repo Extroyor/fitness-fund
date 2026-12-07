@@ -9,7 +9,6 @@ export default function Goals() {
       <Suspense fallback={<GoalsSkeleton />}>
         <GoalsContent />
       </Suspense>
-      <SignOutButton />
     </>
   );
 }
