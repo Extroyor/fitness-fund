@@ -17,5 +17,5 @@ export default function Home() {
 async function Welcome() {
   const session = await getSession();
 
-  return <h1>Fitness Fund - Welcome {session.user.name}</h1>;
+  return <h1>Fitness Fund - Welcome {session?.user.name || "Guest"}</h1>;
 }

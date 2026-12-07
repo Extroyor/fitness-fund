@@ -9,3 +9,11 @@ export async function getSession() {
   }
   return session;
 }
+
+export async function getOptionalSession() {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session?.user) {
+    return null;
+  }
+  return session;
+}
