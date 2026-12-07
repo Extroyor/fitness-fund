@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "CheckIn" ALTER COLUMN "proofStatus" DROP NOT NULL,
+ALTER COLUMN "proofStatus" DROP DEFAULT;
