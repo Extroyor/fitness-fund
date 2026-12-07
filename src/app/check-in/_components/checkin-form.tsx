@@ -133,7 +133,9 @@ export default function CheckInForm({
           disabled={!hasGoals || (flexRemaining === 0 && !current?.flexUsed)}
           defaultChecked={current?.flexUsed ?? false}
         />
-        <label htmlFor="flex-used">Used Flex Day? {`(${flexRemaining} remaining)`}</label>
+        <label htmlFor="flex-used">
+          Used Flex Day? {`(${flexRemaining} remaining)`}
+        </label>
 
         <input
           type="checkbox"

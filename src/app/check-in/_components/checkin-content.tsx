@@ -27,34 +27,41 @@ export default async function CheckInContent() {
   const yesterday = getYesterday();
   const monthStart = getMonthStart(today);
 
-  const [goalSet, todayCheckInSet, yesterdayCheckInSet, flexUsedCount] = await Promise.all([
-    prisma.goalSet.findFirst({
-      where: {
-        userId: session.user.id,
-        effectiveFrom: monthStart,
-      },
-    }),
-
-    prisma.checkIn.findUnique({
-      where: {
-        userId_date: {
+  const [goalSet, todayCheckInSet, yesterdayCheckInSet, flexUsedCount] =
+    await Promise.all([
+      prisma.goalSet.findFirst({
+        where: {
           userId: session.user.id,
-          date: today,
+          effectiveFrom: monthStart,
         },
-      },
-    }),
+      }),
 
-    prisma.checkIn.findUnique({
-      where: {
-        userId_date: {
+      prisma.checkIn.findUnique({
+        where: {
+          userId_date: {
+            userId: session.user.id,
+            date: today,
+          },
+        },
+      }),
+
+      prisma.checkIn.findUnique({
+        where: {
+          userId_date: {
+            userId: session.user.id,
+            date: yesterday,
+          },
+        },
+      }),
+
+      prisma.checkIn.count({
+        where: {
           userId: session.user.id,
-          date: yesterday,
+          flexUsed: true,
+          season: { startDate: { lte: today }, endDate: { gte: today } },
         },
-      },
-    }),
-
-    prisma.checkIn.count({ where : {userId: session.user.id, flexUsed: true, season: {startDate: {lte: today}, endDate: {gte: today}}},}),
-  ]);
+      }),
+    ]);
 
   const goals = goalSet
     ? {
@@ -69,5 +76,12 @@ export default async function CheckInContent() {
 
   const flexRemaining = FLEX_DAYS_PER_SEASON - flexUsedCount;
 
-  return <CheckinForm goalSet={goals} todayCheckIn={todayCheckIn} yesterdayCheckIn={yesterdayCheckIn} flexRemaining={flexRemaining} />;
+  return (
+    <CheckinForm
+      goalSet={goals}
+      todayCheckIn={todayCheckIn}
+      yesterdayCheckIn={yesterdayCheckIn}
+      flexRemaining={flexRemaining}
+    />
+  );
 }

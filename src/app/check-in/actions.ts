@@ -111,7 +111,7 @@ export async function saveCheckIn(
 
   if (flexUsed) {
     const existing = await prisma.checkIn.findUnique({
-      where: { userId_date: {userId: session.user.id, date: checkInDate } },
+      where: { userId_date: { userId: session.user.id, date: checkInDate } },
     });
     if (!existing?.flexUsed) {
       const used = await prisma.checkIn.count({
